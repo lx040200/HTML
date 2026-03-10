@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>毛玻璃头部 · 模糊效果演示</title>
+    <style>
+      /* 基础重置与工具类 */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        background-color: #e2e8f0; /* 柔和一些的背景，衬托磨砂 */
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      .flex {
+        display: flex;
+      }
+      .white {
+        background-color: white;
+      }
+      .flex1 {
+        flex: 1;
+      }
+      .column {
+        flex-direction: column;
+      }
+      /* 间距工具 */
+      .mg8 {
+        margin: 8px;
+      }
+      .mgr8 {
+        margin-right: 8px;
+      }
+      .mgt8 {
+        margin-top: 8px;
+      }
+      .mgl8 {
+        margin-left: 8px;
+      }
+      /* 柔和阴影 */
+      .boxshadow {
+        box-shadow:
+          rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
+          rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+      }
+      /* 毛玻璃头部样式：渐变半透明 + 模糊 + 粘性 */
+      .head {
+        background: linear-gradient(
+          120deg,
+          rgba(140, 110, 150, 0.65) 0%,
+          rgba(190, 170, 230, 0.5) 100%
+        );
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px); /* 兼容 Safari */
+        z-index: 100;
+        /* 增加内边距和文字样式，让头部有内容 */
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        color: #2d1b3c;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      /* 让白色区块内部文字居中，并增加视觉元素 */
+      .center-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #334155;
+        font-size: 0.9rem;
+        font-weight: 400;
+        background-color: #ffffff; /* 默认白色，会被内联背景覆盖，保证文字可读 */
+        border-radius: 6px; /* 轻微圆角，更现代 */
+        transition: background 0.2s;
+      }
+      /* 为不同区块增加淡色背景，使模糊效果更明显 */
+      .data-block-1 {
+        background: #f4f0ff;
+      } /* 极淡紫 */
+      .data-block-2 {
+        background: #e6f7f0;
+      } /* 极淡水绿 */
+      .data-block-3 {
+        background: #fff2df;
+      } /* 极淡橘 */
+      .data-block-4 {
+        background: #e1f0fa;
+      } /* 极淡蓝 */
+      .list-item {
+        background: #f8fafc;
+      } /* 柔白 */
+      .tip-area {
+        background: #ede9fe;
+      } /* 浅紫 */
+      .msg-area {
+        background: #eef2f6;
+      } /* 浅灰蓝 */
+
+      /* 让侧边栏也有简单内容 */
+      .sidebar {
+        background-color: #ffffff;
+        padding: 20px 12px;
+      }
+      .sidebar-item {
+        height: 40px;
+        background: #f1f5f9;
+        margin-bottom: 12px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        padding-left: 12px;
+        color: #475569;
+        font-size: 0.9rem;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+      }
+      /* 主滚动容器样式 */
+      .scroll-container {
+        overflow: auto;
+        scroll-behavior: smooth;
+        background-color: #f1f5f9; /* 与body略有区分，但头部模糊会融合 */
+      }
+    </style>
+  </head>
+  <body class="flex">
+    <!-- 侧边栏 (左) 增加一点占位元素，更像真实后台 -->
+    <div style="width: 20%" class="white flex column boxshadow sidebar">
+      <div class="sidebar-item">📊 仪表盘</div>
+      <div class="sidebar-item">📁 项目</div>
+      <div class="sidebar-item">👥 团队</div>
+      <div class="sidebar-item">⚙️ 设置</div>
+      <div class="sidebar-item" style="margin-top: auto">📎 回收站</div>
+    </div>
+
+    <!-- 主控台（右） -->
+    <div class="flex1 flex column">
+      <!-- 主内容区（可滚动容器） -->
+      <div class="flex1 flex column scroll-container">
+        <!-- 毛玻璃头部（粘性） -->
+        <div
+          style="height: 60px; position: sticky; top: 0; z-index: 100"
+          class="head boxshadow"
+        >
+          <span style="font-size: 1.2rem">✨ 磨砂控制台</span>
+          <span style="margin-left: auto; font-size: 0.9rem; opacity: 0.8"
+            >滚动体验毛玻璃</span
+          >
+        </div>
+
+        <!-- 左右内容区域 (flex行) -->
+        <div class="flex" style="flex: 1; min-height: 0">
+          <!-- min-height 防止flex溢出 -->
+          <!-- ========= 左侧区域 (占比3) ========= -->
+          <div
+            style="flex: 3"
+            class="flex column boxshadow"
+            style="background: transparent"
+          >
+            <!-- 移除mg8, 让数据块紧贴头部 -->
+            <!-- 数据块行 (四个小卡片) 无上边距，紧贴头部下方 -->
+            <div class="flex">
+              <div
+                style="height: 100px"
+                class="flex1 center-content mgr8 boxshadow data-block-1"
+                title="数据卡片1"
+              >
+                📈 访问量 2.4k
+              </div>
+              <div
+                style="height: 100px"
+                class="flex1 center-content mgr8 boxshadow data-block-2"
+                title="数据卡片2"
+              >
+                💰 收入 ¥12.5k
+              </div>
+              <div
+                style="height: 100px"
+                class="flex1 center-content mgr8 boxshadow data-block-3"
+                title="数据卡片3"
+              >
+                🔄 转化率 18%
+              </div>
+              <div
+                style="height: 100px"
+                class="flex1 center-content boxshadow data-block-4"
+                title="数据卡片4"
+              >
+                👤 新用户 548
+              </div>
+            </div>
+
+            <!-- 列表区块 (多个列表项，带间距) -->
+            <div class="flex1 flex column" style="margin-top: 8px">
+              <!-- 与数据块间隔8px，但第一个列表项也有mgt8，实际产生16px？ 调整：列表容器无margin，让内部第一个mgt8生效即可 -->
+              <!-- 为了视觉紧凑，列表容器不加margin，内部每一项已有mgt8，第一个列表项会与数据块间隔8px（因为数据块底部无margin） -->
+              <div
+                style="height: 100px"
+                class="center-content mgt8 boxshadow list-item"
+              >
+                🔹 任务列表 - 原型设计评审
+              </div>
+              <div
+                style="height: 100px"
+                class="center-content mgt8 boxshadow list-item"
+              >
+                🔹 前端迭代 - 组件库更新
+              </div>
+              <div
+                style="height: 100px"
+                class="center-content mgt8 boxshadow list-item"
+              >
+                🔹 后端API - 性能优化
+              </div>
+              <div
+                style="height: 100px"
+                class="center-content mgt8 boxshadow list-item"
+              >
+                🔹 测试报告 - 覆盖率92%
+              </div>
+              <div
+                style="height: 100px"
+                class="center-content mgt8 boxshadow list-item"
+              >
+                🔹 部署流水线 - 已就绪
+              </div>
+              <div
+                style="height: 100px"
+                class="center-content mgt8 boxshadow list-item"
+              >
+                🔹 下周规划 - 冲刺会议
+              </div>
+              <!-- 增加一项，让滚动更充分 -->
+            </div>
+          </div>
+
+          <!-- ========= 右侧区域 (占比1) 无上边距，让提示区紧贴头部 ========= -->
+          <div style="flex: 1" class="flex column mgr8 boxshadow">
+            <!-- 保留mgr8，无上边距 -->
+            <!-- 提示区 - 紧贴头部 (移除mgt8) -->
+            <div
+              style="height: 150px"
+              class="center-content boxshadow tip-area"
+              title="提示卡片"
+            >
+              💡 系统通知<br />今日有3条待处理
+            </div>
+            <!-- 消息区 - 与提示区保留间距 (mgt8) 并自适应高度 -->
+            <div
+              style="flex: 1"
+              class="center-content mgt8 boxshadow msg-area"
+              title="消息流"
+            >
+              📬 最新消息<br />• 李工提交了代码<br />• 构建成功
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end scroll-container -->
+    </div>
+    <!-- end 主控台 -->
+  </body>
+</html>

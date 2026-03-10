@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background-color: #eee;
+      }
+      /* * {
+        border: 1px solid black;
+      } */
+      .flex {
+        display: flex;
+      }
+      .white {
+        background-color: white;
+      }
+      .flex1 {
+        flex: 1;
+      }
+      .column {
+        flex-direction: column;
+      }
+      .mg8 {
+        margin: 8px;
+      }
+      .mgr8 {
+        margin-right: 8px;
+      }
+      .mgt8 {
+        margin-top: 8px;
+      }
+      .mgl8 {
+        margin-left: 8px;
+      }
+      .boxshadow {
+        box-shadow:
+          rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
+          rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+      }
+      .head {
+        background: linear-gradient(
+          120deg,
+          rgba(120, 97, 125, 0.6) 0,
+          rgba(178, 161, 239, 0.208) 100%
+        );
+        backdrop-filter: blur(10px);
+        z-index: 100;
+      }
+    </style>
+  </head>
+  <body class="flex">
+    <!--侧边栏-->
+    <div style="width: 20%" class="white flex column boxshadow"></div>
+    <!--主控台-->
+    <div class="flex1 flex column">
+      <!--头框-->
+      <div style="height: 60px" class="head boxshadow"></div>
+      <!--主内容-->
+      <div style="overflow: auto" class="flex1 flex">
+        <!--左侧-->
+        <div style="flex: 3" class="flex column mg8 boxshadow">
+          <!--数据-->
+          <div class="flex">
+            <!--小数据块-->
+            <div style="height: 100px" class="flex1 white mgr8 boxshadow"></div>
+            <div style="height: 100px" class="flex1 white mgr8 boxshadow"></div>
+            <div style="height: 100px" class="flex1 white mgr8 boxshadow"></div>
+            <div style="height: 100px" class="flex1 white boxshadow"></div>
+          </div>
+          <!--列表-->
+          <div class="flex1 flex column">
+            <!--小列表-->
+            <div style="height: 100px" class="white mgt8 boxshadow"></div>
+            <div style="height: 100px" class="white mgt8 boxshadow"></div>
+            <div style="height: 100px" class="white mgt8 boxshadow"></div>
+            <div style="height: 100px" class="white mgt8 boxshadow"></div>
+            <div style="height: 100px" class="white mgt8 boxshadow"></div>
+          </div>
+        </div>
+        <!--右侧-->
+        <div style="flex: 1" class="flex column mgr8 boxshadow">
+          <!--提示区-->
+          <div style="height: 150px" class="white mgt8 boxshadow"></div>
+          <!--消息区-->
+          <div style="flex: 1" class="white mgt8 boxshadow"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
